@@ -198,25 +198,45 @@ h1 {
     margin: 1rem auto 0.5rem;
     padding: 0 1.5rem 0.5rem;
 }
-/* Hiding spots */
+/* Hiding spots & foundPokemon in SAME position */
 .hiding-spot {
     position: absolute;
     width: 13%;
     cursor: pointer;
 }
-.hiding-spot1 {
+.hiding-spot1,
+.foundPokemon.spot1 {
     left: 17%;
     bottom: 10%;
 }
-.hiding-spot2 {
+.hiding-spot2,
+.foundPokemon.spot2{
     left: 43%;
     bottom: 28%;
 }
-.hiding-spot3 {
+.hiding-spot3,
+.foundPokemon.spot3 {
     left: 75%;
     bottom: 22%;
 }
 /* Bigger spots when hovering */
 .hiding-spot:hover {
     scale: 1.2;
+}
+/* foundPokemon & TryAgain button: hidden at first,
+ JS add class "show" to show */
+.foundPokemon {
+    display: none;
+    position: absolute;
+    width: 15%;
+}
+.foundPokemon.show {
+    display: block;
+}
+#tryAgain {
+    display: none;
+    margin: 10px auto;
+}
+#tryAgain.show {
+    display: block;
 }
