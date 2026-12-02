@@ -1,5 +1,5 @@
 import json
-from flask import Flask, Response, send_from_directory
+from flask import Flask, Response, send_from_directory, request
 from flask_game import Game
 
 #one game object holds all the players, the server calls its methods
@@ -40,20 +40,37 @@ def move(player, room):
         return error("Room not found", 400)
     return data
 
-#this tries to catch from the bush in the address.
+#this searches the bush in the address and sends back what was in it.
 # The bush number comes as text so it is turned into a number first, if it isn't a number an error is sent instead of the server crashing.
-@app.route("/catch/<player>/<bush>")
-def catch(player, bush):
+@app.route("/search/<player>/<bush>")
+def search(player, bush):
     if player not in game.players:
         return error("Player not found", 400)
     try:
         bush_number = int(bush)
     except ValueError:
         return error("Invalid bush number", 400)
-    data = game.catch(player, bush_number)
+    data = game.search(player, bush_number)
     if data is None:
         return error("Bush not found", 400)
     return data
+
+#this tries to catch the pokemon the player found
+@app.route("/catch/<player>")
+def catch(player):
+    if player not in game.players:
+        return error("Player not found", 400)
+    data = game.catch(player)
+    if data is None:
+        return error("Search a bush first", 400)
+    return data
+
+#this receives the pokemon list from the fetch with the catch scores and saves it as a json
+@app.route("/save-scores", methods=["POST"])
+def save_scores():
+    scores = request.get_json()
+    game.save_scores(scores)
+    return {"message": "Scores saved"}
 
 
 #these serve the pages of the game. The start page opens with just the address,

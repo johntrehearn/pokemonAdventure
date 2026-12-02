@@ -6,25 +6,33 @@ import random
 rooms = ["Pallet Town", "Viridian Forest", "Altering Cave"]
 
 
-#these are the pokemon that can hide in the bushes and how easy they are to catch (0-255, higher is easier) 
-pokemon_scores = {
-    "Pikachu": 35,
-    "Eevee": 20,
-    "Mewtwo": 13,
-    "Eternatus": 56,
-    "Lickitung": 76,
-    "Snorlax": 34
-}
+
 
 #this is the folder of this file, so the save files are always found next to it no matter where the server is started from 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
- 
+
+
+#this is the route to the file that has the pokemon that can hide in the bushes and how easy they are to catch (0-255, higher is easier) 
+SCORES_FILE = os.path.join(BASE_DIR, "pokemon_scores.json")
+
+
 #this class holds the game logic, the server only calls these methods 
 class Game:
 
-    #the players are kept in a dictionary, the player's name is the key and their game data is the value
+    #the players are kept in a dictionary, the player's name is the key and their game data is the value.
+    # The pokemon list is loaded from its file if the file exists already
     def __init__(self):
         self.players = {}
+        self.pokemon_scores = {}
+        if os.path.exists(SCORES_FILE):
+            with open(SCORES_FILE, "r") as file:
+                self.pokemon_scores = json.load(file)
+
+    #this saves the pokemon list sent by the fetch page and starts using it straight away
+    def save_scores(self, scores):
+        self.pokemon_scores = scores
+        with open(SCORES_FILE, "w") as file:
+            json.dump(scores, file)
     
     #this saves the player's data to their own save file, it is called after every action so no progress is lost
     def save(self, name):
@@ -49,7 +57,8 @@ class Game:
                 "name": name,
                 "location": rooms[0],
                 "pokemon_list": [],
-                "bushes": bushes
+                "bushes": bushes,
+                "found": None
             }
             self.save(name)
         return self.players[name]
@@ -61,7 +70,7 @@ class Game:
 
         #collects the pokemon names from the dictionary into a list so one can be picked by its index
         names = []
-        for pokemon in pokemon_scores:
+        for pokemon in self.pokemon_scores:
             names.append(pokemon)
  
         pokemon_count = random.randint(1, 2)
@@ -86,20 +95,45 @@ class Game:
         player = self.players[name]
         player["location"] = room
         player["bushes"] = self.make_bushes()
+        player["found"] = None
         self.save(name)
         return player
 
-    #this is the catch mechanic, the player picks a bush (0, 1 or 2) by clicking it.
-    #a bush number outside of that returns None so the server can send an error instead. 
-    def catch(self, name, bush):
+    #this is the first step of catching a pokemon, the player picks a bush (0, 1 or 2) by clicking it.
+    #if there is one, the pokemon is copied into found pokemon, so the page can show it before the player tries to catch it.
+    #if the bush number is not 0, 1 or 2 the method returns None, so the server can send an error.
+    
+    def search(self, name, bush):
         player = self.players[name]
         if bush < 0 or bush > 2:
             return None
 
-        #takes what is in the chosen bush and empties it, so the same bush can't be tried again
+        #takes what is in the chosen bush and empties it, so the same bush can't be searched again
         bushes = player["bushes"]
         pokemon = bushes[bush]
         bushes[bush] = None
+        player["found"] = pokemon
+        self.save(name)
+
+        #this is what is sent back to the page: which pokemon was in the bush (None if it was empty) and the player's updated data
+        answer = {
+            "pokemon": pokemon,
+            "player": player
+        }
+        return answer
+
+    #this is the second step of catching a pokemon, the player clicks the pokemon that was found in the bush.
+    #if the player has no found slot (an old save file) it returns None so the server can send an error instead.
+
+    def catch(self, name):
+        player = self.players[name]
+        if "found" not in player:
+            return None
+
+        #takes the found pokemon and clears it, so the same pokemon can't be tried again
+        pokemon = player["found"]
+        player["found"] = None
+
  
         caught_list = player["pokemon_list"]
 
@@ -111,7 +145,7 @@ class Game:
         elif pokemon in caught_list:
             result = "already caught"
         else:
-            score = pokemon_scores[pokemon]
+            score = self.pokemon_scores[pokemon]
             roll = random.randint(1, 255)
             if roll <= score:
                 caught_list.append(pokemon)
