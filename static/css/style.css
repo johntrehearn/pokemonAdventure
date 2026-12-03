@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 * {
     margin: 0;
     padding: 0;
@@ -14,14 +15,12 @@ body {
     margin: 0 auto;
 }
 h1 {
-    font-size: 70px;
+    text-align: center;
+    font-size: 40px;
     color: #d64545;
-    text-shadow: 3px 3px 0 #ffffff;
+    text-shadow: 5px 5px 0 #641f1f;
     margin: 2rem 0 0.8rem;
-}
-.title {
-    width: 50rem;
-    max-width: 100%;
+    font-family: "Press Start 2P";
 }
 .primary-button {
     padding: 0 1rem;
