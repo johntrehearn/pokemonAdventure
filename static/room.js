@@ -1,5 +1,7 @@
 "use strict";
 
+const trainerName = localStorage.getItem("trainerName");
+
 const buttonMap = document.getElementById("moveButton");
 buttonMap.addEventListener("click", mapPage);
 
