@@ -1,6 +1,6 @@
 import json
 from flask import Flask, Response, send_from_directory, request
-from flask_game import Game
+from gameBackend import Game
 
 #one game object holds all the players, the server calls its methods
 game = Game()
