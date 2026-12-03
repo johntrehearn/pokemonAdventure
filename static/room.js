@@ -9,28 +9,33 @@ function mapPage() {
   window.location.href = "Map.html";
 }
 
-// async function playerData() {
-//     const response = await fetch(`/player/${trainerName}`);
-//     if (!response.ok) {
-//         throw new Error("Failed to fetch player data.");
-//     }
-//     const data = await response.json();
-//     const location = data.location;
+async function playerData() {
+    const response = await fetch(`start/${trainerName}`);
+    if (!response.ok) {
+        throw new Error("Failed to fetch player data.");
+    }
+    const data = await response.json();
+    const location = data.location;
+    console.log("Location data fetched:", location);
 
-//   document.getElementById("roomName").innerText = location.name;
+  document.getElementById("roomName").innerText = location.name;
 
-//   const roomImage = document.getElementById("roomImage");
-//   roomImage.src = location.image;
-//   roomImage.alt = location.alt;
+  const roomImage = document.getElementById("roomImage");
+  roomImage.src = location.image;
+  roomImage.alt = location.alt;
+  console.log("Room image set:", roomImage.src, roomImage.alt);
 
-//   document.getElementById("roomScene").setAttribute("class", "room-scene " + location.class);
+  document.getElementById("roomScene").setAttribute("class", "room-scene " + location.class);
 
-//   document.querySelectorAll(".hiding-spot").forEach((spot) => {
-//     spot.src = location.spot;
-//   });
+  document.querySelectorAll(".hiding-spot").forEach((spot) => {
+    spot.src = location.spot;
+    console.log("Hiding spot image set:", spot.src);
+  });
 
-//   console.log("Player data fetched:", data);
+  console.log("Player data fetched:", data);
 
-//     return data;
+    return data;
 
-// }
+}
+
+playerData();
