@@ -68,6 +68,24 @@ const fetchData = async () => {
     }
   });
 
+  //collects the name and capture rate of each pokemon that was found into a list
+  const scores = {};
+  for (const result of results) {
+    if (result.status === 'fulfilled') {
+      scores[result.value.displayName] = result.value.captureRate;
+    }
+  }
+
+  //sends the list to the server, which saves it in pokemon_scores.json for the game
+  const data = {
+    body: JSON.stringify(scores),
+    method: 'POST',
+    headers: {
+      'Content-type': 'application/json',
+    },
+  };
+  await fetch('/save-scores', data);
+
 };
 
 fetchData();
