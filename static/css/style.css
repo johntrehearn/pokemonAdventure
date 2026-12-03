@@ -139,11 +139,7 @@ h1 {
     padding: 0.7rem;
     font-size: 1.4rem;
 }
-.hero-image {
-    display: block;
-    width: 100%;
-    border-radius: 15px;
-}
+
 @media (max-width: 560px) {
     .form-row {
         grid-template-columns: 1fr;
@@ -176,6 +172,7 @@ h1 {
 }
 #progressFill {
     background-color: #F2C14D;
+    border-radius: 20px;
 }
 #pokemonGrid .card img {
     height: 160px;
@@ -189,13 +186,21 @@ h1 {
 /* Room page */
 .room-scene {
     position: relative;
-    max-width: 75vh;
+    max-width: fit-content;
     margin: 0 auto;
 }
 .room-scene + .info-box{
     width: fit-content;
-    margin: 1rem auto 0.5rem;
-    padding: 0 1.5rem 0.5rem;
+    margin: 1rem auto;
+    padding: 1rem;
+}
+.hero-image {
+    display: block;
+    width: fit-content;
+    border-radius: 20px;
+    border: 0.5rem solid #3f72af;
+    box-shadow: 0 8px 0 #b8cce4;
+    margin: 2rem;
 }
 /* Hiding spots & foundPokemon in SAME position */
 .hiding-spot {
@@ -203,53 +208,20 @@ h1 {
     width: 13%;
     cursor: pointer;
 }
-/* Forest */
-.forest .hiding-spot1,
-.forest .foundPokemon.spot1 {
+.hiding-spot1,
+.foundPokemon.spot1 {
     left: 17%;
     bottom: 10%;
 }
-.forest .hiding-spot2,
-.forest .foundPokemon.spot2 {
+.hiding-spot2,
+.foundPokemon.spot2 {
     left: 43%;
-    bottom: 28%;
+    bottom: 58%;
 }
-.forest .hiding-spot3,
-.forest .foundPokemon.spot3 {
+.hiding-spot3,
+.foundPokemon.spot3 {
     left: 75%;
-    bottom: 22%;
-}
-/* Cave */
-.cave .hiding-spot1,
-.cave .foundPokemon.spot1 {
-    left: 7%;
-    bottom: 4%;
-}
-.cave .hiding-spot2,
-.cave .foundPokemon.spot2{
-    left: 34%;
-    bottom: 3%;
-}
-.cave .hiding-spot3,
-.cave .foundPokemon.spot3 {
-    left: 75%;
-    bottom: 30%;
-}
-/* Town */
-.town .hiding-spot1,
-.town .foundPokemon.spot1 {
-    left: 16%;
-    bottom: 49%;
-}
-.town .hiding-spot2,
-.town .foundPokemon.spot2{
-    left: 19%;
-    bottom: 9%;
-}
-.town .hiding-spot3,
-.town .foundPokemon.spot3 {
-    left: 80%;
-    bottom: 13%;
+    bottom: 32%;
 }
 /* Bigger spots when hovering */
 .hiding-spot:hover {
