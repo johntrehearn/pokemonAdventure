@@ -45,6 +45,10 @@ const startGame = async (name) => {
   const caughtCount = document.getElementById("caughtCount");
   caughtCount.innerText = count;
   document.getElementById("progressHint").innerText = `Catch ${6 - count} more Pokemon to win!`;
+  if (count == 6) {
+    window.location.href = "win.html";
+  }
+
 };
 
 startGame(trainerName);
