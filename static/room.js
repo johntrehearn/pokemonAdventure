@@ -23,7 +23,9 @@ async function playerData() {
   console.log("Location data fetched:", location);
 
   const roomImage = document.getElementById("roomImage");
-  roomImage.src = `/static/images/rooms/${location}.png`;
+  roomImage.src = `/static/images/rooms/${location.replace(" ","")}.png`;
+
+  console.log(roomImage)
 //   roomImage.src = `/static/images/rooms/PalletTown.png`;
 //   roomImage.alt = location.alt;
 //   console.log("Room image set:", roomImage.src, roomImage.alt);
