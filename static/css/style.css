@@ -1,62 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body {
+html {
+    min-height: 100%;
     background: linear-gradient(135deg, #dff3ff 0%, #fff4d6 100%);
+}
+body {
     margin: 1rem;
     text-align: center;
     font-family: 'Pixelify Sans', cursive;
 }
 .container {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 h1 {
-    font-size: 70px;
+    text-align: center;
+    font-size: 40px;
     color: #d64545;
-    text-shadow: 3px 3px 0 #ffffff;
-    margin: 2rem 0 0.8rem;
-}
-.title {
-    width: 50rem;
-    max-width: 100%;
+    text-shadow: 5px 5px 0 #ffb3b3;
+    margin: 2rem;
+    font-family: "Press Start 2P";
 }
 .primary-button {
-    padding: 0 1rem;
-    height: 3rem;
+    padding: 0.5rem 1rem;
     color: #ffffff;
     background-color: #3f72af;
-    border: 3px solid #23395d;
+    border: none;
     border-radius: 8px;
-    margin-left: 5px;
-    margin-bottom: 50px;
-    margin-top: 50px;
+    margin: 1rem;
     font-family: 'Pixelify Sans', cursive;
     font-size: 1rem;
     cursor: pointer;
+    box-shadow: 0 8px 0 #b8cce4;
 }
 .primary-button:hover {
     background-color: #d64545;
 }
-#message {
-    margin-top: 0.5rem;
-}
 /* Introduction box */
 .info-box {
     max-width: 760px;
-    margin: 3rem auto 3.5rem;
+    margin: 1rem auto;
     background-color: #fffaf0;
     border: 8px solid #3f72af;
     border-radius: 20px;
     box-shadow: 0 8px 0 #b8cce4;
     line-height: 1.75;
+    padding: 1rem;
 }
 /* Start page - Trainer information box */
 #startForm {
     margin: 0 auto;
-    padding: 1.7rem 1.8rem 1.5rem;
+    padding: 1.5rem;
 }
 /* Start page - Name and Age fields */
 .form-row {
@@ -64,10 +62,7 @@ h1 {
     grid-template-columns:1fr 145px;
     gap: 2.4rem;
     text-align: left;
-}
-.form-row label {
-    display: block;
-    margin-bottom: 7px;
+    padding: 1rem;
 }
 .form-row input {
     width: 100%;
@@ -76,11 +71,7 @@ h1 {
     border: 4px solid #3f72af;
     border-radius: 10px;
     font-family: inherit;
-    font-size: 1.05rem;
-}
-/* Start page - Start button */
-#start-button {
-    margin: 1.35rem auto 0;
+    font-size: 1rem;
 }
 /* Win page */
 #winMessage {
@@ -108,14 +99,25 @@ h1 {
 }
 .pokemon-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 2fr);
     gap: 2rem;
-    max-width: 900px;
     margin: 2rem auto;
+    padding: 1rem;
 }
-.grid-3 {
-    grid-template-columns: repeat(3, 1fr);
+
+@media (max-width: 700px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    #startForm {
+        padding: 1rem;
+    }
+    .pokemon-grid {
+        grid-template-columns: 1fr;
+    }
 }
+/* Map page */
 .card {
     background-color: #fffaf0;
     border: 8px solid #3f72af;
@@ -126,45 +128,25 @@ h1 {
 }
 .card h2 {
     color: #23395d;
-    padding: 0.5rem;
+    padding: 0.2rem;
 }
 .card img {
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    padding: 1rem;
+    border-radius: 2rem;
+    width: 95%;
+    padding: 0.5rem;
 }
 .card h3 {
     background-color: #F2C14D;
     color: #23395d;
-    padding: 0.7rem;
-    font-size: 1.4rem;
+    padding: 0.5rem;
+    font-size: 1.5rem;
 }
-.hero-image {
-    display: block;
-    width: 100%;
-    border-radius: 15px;
-}
-@media (max-width: 560px) {
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    #startForm {
-        padding: 1.1rem 1rem;
-    }
-    .pokemon-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* Map page */
 .card p {
-    padding: 0.8rem 1rem 1.2rem;
+    padding: 1rem;
     line-height: 1.5;
 }
 .map-grid .card img {
     height: 200px;
-    padding: 0;
     object-fit: cover;
 }
 /* Progress page */
@@ -177,9 +159,10 @@ h1 {
 }
 #progressFill {
     background-color: #F2C14D;
+    border-radius: 20px;
 }
 #pokemonGrid .card img {
-    height: 160px;
+    height: 230px;
 }
 #progressBox {
     max-width: 560px;
@@ -190,13 +173,21 @@ h1 {
 /* Room page */
 .room-scene {
     position: relative;
-    max-width: 75vh;
+    max-width: fit-content;
     margin: 0 auto;
 }
 .room-scene + .info-box{
     width: fit-content;
-    margin: 1rem auto 0.5rem;
-    padding: 0 1.5rem 0.5rem;
+    margin: 1rem auto;
+    padding: 1rem;
+}
+.hero-image {
+    display: block;
+    width: fit-content;
+    border-radius: 20px;
+    border: 0.5rem solid #3f72af;
+    box-shadow: 0 8px 0 #b8cce4;
+    margin: 2rem;
 }
 /* Hiding spots & foundPokemon in SAME position */
 .hiding-spot {
@@ -204,53 +195,20 @@ h1 {
     width: 13%;
     cursor: pointer;
 }
-/* Forest */
-.forest .hiding-spot1,
-.forest .foundPokemon.spot1 {
+.hiding-spot1,
+.foundPokemon.spot1 {
     left: 17%;
     bottom: 10%;
 }
-.forest .hiding-spot2,
-.forest .foundPokemon.spot2 {
+.hiding-spot2,
+.foundPokemon.spot2 {
     left: 43%;
-    bottom: 28%;
+    bottom: 58%;
 }
-.forest .hiding-spot3,
-.forest .foundPokemon.spot3 {
+.hiding-spot3,
+.foundPokemon.spot3 {
     left: 75%;
-    bottom: 22%;
-}
-/* Cave */
-.cave .hiding-spot1,
-.cave .foundPokemon.spot1 {
-    left: 7%;
-    bottom: 4%;
-}
-.cave .hiding-spot2,
-.cave .foundPokemon.spot2{
-    left: 34%;
-    bottom: 3%;
-}
-.cave .hiding-spot3,
-.cave .foundPokemon.spot3 {
-    left: 75%;
-    bottom: 30%;
-}
-/* Town */
-.town .hiding-spot1,
-.town .foundPokemon.spot1 {
-    left: 16%;
-    bottom: 49%;
-}
-.town .hiding-spot2,
-.town .foundPokemon.spot2{
-    left: 19%;
-    bottom: 9%;
-}
-.town .hiding-spot3,
-.town .foundPokemon.spot3 {
-    left: 80%;
-    bottom: 13%;
+    bottom: 32%;
 }
 /* Bigger spots when hovering */
 .hiding-spot:hover {
