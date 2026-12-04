@@ -88,12 +88,15 @@ async function searchSpot(number){
     message.innerText = "There is nothing here."
     tryAgainButton.setAttribute("primary-button", "show")
   } else {
-        message.innerText= "a wild" +pokeData.pokemon+ "has appeared. Click to catch"};
+        message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch"};
         const pokeHidingSpots = document.getElementById("roomImage");
         const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });
         pokeHidingSpots.src = pokeDataResponse.sprites.front_default;
         foundPokemon.alt=pokeData.pokemon;
-        foundPokemon.classList.add("show","spot", number +1)
+        // foundPokemon.classList.add("show","spot", number +1)
+        document.querySelectorAll(".hiding-spot, .hiding-spot1").forEach((spot) => {
+          spot.style.display = "none";
+        });
       }
       
       
