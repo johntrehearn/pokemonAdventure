@@ -37,25 +37,13 @@ const fetchPokemon = async ({searchTerm}) => {
   const pokemon = await response.json();
   return pokemon;
 };
+const startGame = async (name) => {
+  const response = await fetch(`/start/${encodeURIComponent(name)}`);
+  const data = await response.json();
 
-const startGame = async (name, pokemon_list) => {
-  const response = await fetch(`/start/${encodeURIComponent(name)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pokemon_list, length: pokemon_list.length }),
-
-
-
-}
-
-const count = data.pokemon_list.length;
-const caughtCount = document.getElementById("caughtCount");
-caughtCount.inertText =  count;
-
-);
-
-
-
-
-  return response.json();
+  const count = data.pokemon_list.length;
+  const caughtCount = document.getElementById("caughtCount");
+  caughtCount.innerText = count;
 };
+
+startGame(trainerName);
