@@ -54,6 +54,9 @@ buttonMap.addEventListener("click", mapPage);
 const message = document.querySelector("#message");
 const tryAgainButton = document.getElementById("tryAgain")
 const foundPokemon = document.querySelector(".foundPokemon")
+let catchRequestInProgress = false;
+
+foundPokemon.addEventListener("click", catchPokemon);
 
 
 function mapPage() {
@@ -81,6 +84,33 @@ async function playerData() {
 
 }
 
+async function catchPokemon () {
+    if (catchRequestInProgress) {
+        return;
+    }
+
+    catchRequestInProgress = true;
+    try {
+        const response = await fetch(`catch/${trainerName}`);
+        const data = await response.json();
+        console.log("!!!Catch response data:", data);
+
+        if (data.result === "caught") {
+            message.innerText = "You caught " + data.pokemon;
+        } else if (data.result === "escaped") {
+            message.innerText = data.pokemon + " escaped. \n The commotion scared off the Pokemons. Please come back later.";
+        } else if (data.result === "already caught") {
+            message.innerText = "You already have " + data.pokemon;
+        } else if (data.result === "empty") {
+            message.innerText = "Nothing here..";
+        }
+        foundPokemon.classList.remove("show", "spot1", "spot2", "spot3");
+    } finally {
+        catchRequestInProgress = false;
+    }
+}
+
+
 async function searchSpot(number){
   const response = await fetch(`/search/${trainerName}/${number}`)
   const pokeData = await response.json(); 
@@ -89,17 +119,16 @@ async function searchSpot(number){
     tryAgainButton.setAttribute("primary-button", "show")
   } else {
         message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch"};
-        const pokeHidingSpots = document.getElementById("roomImage");
         const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });
-        pokeHidingSpots.src = pokeDataResponse.sprites.front_default;
+        foundPokemon.src = pokeDataResponse.sprites.front_default;
         foundPokemon.alt=pokeData.pokemon;
-        // foundPokemon.classList.add("show","spot", number +1)
-        document.querySelectorAll(".hiding-spot, .hiding-spot1").forEach((spot) => {
+        foundPokemon.classList.remove("spot1", "spot2", "spot3");
+        foundPokemon.classList.add("show", `spot${number + 1}`);
+        document.querySelectorAll(".hiding-spot").forEach((spot) => {
           spot.style.display = "none";
         });
       }
-      
-      
+
       function searchHidingSpot() {
         console.log("FUNCTION CALLED");
           const hidingSpots = document.querySelectorAll(".hiding-spot");
@@ -110,6 +139,7 @@ async function searchSpot(number){
           })
         }
       }
+
 
 playerData();
 searchHidingSpot();
