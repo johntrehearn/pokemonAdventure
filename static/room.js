@@ -8,11 +8,11 @@ const pokemonList = [
   { searchTerm: 'pikachu', displayName: 'Pikachu' },
   { searchTerm: 'lugia', displayName: 'Lugia' },
   { searchTerm: 'zapdos', displayName: 'Zapdos' },
-  { searchTerm: 'zapdos-galar', displayName: 'Galarian Zapdos' },
+  // { searchTerm: 'zapdos-galar', displayName: 'Galarian Zapdos' },
   { searchTerm: 'articuno', displayName: 'Articuno' },
-  { searchTerm: 'articuno-galar', displayName: 'Galarian Articuno' },
+  // { searchTerm: 'articuno-galar', displayName: 'Galarian Articuno' },
   { searchTerm: 'moltres', displayName: 'Moltres' },
-  { searchTerm: 'moltres-galar', displayName: 'Galarian Moltres' },
+  // { searchTerm: 'moltres-galar', displayName: 'Galarian Moltres' },
   { searchTerm: 'squirtle', displayName: 'Squirtle' },
   { searchTerm: 'charmander', displayName: 'Charmander' },
   { searchTerm: 'bulbasaur', displayName: 'Bulbasaur' },
@@ -21,10 +21,10 @@ const pokemonList = [
   { searchTerm: 'suicune', displayName: 'Suicune' },
   { searchTerm: 'eevee', displayName: 'Eevee' },
   { searchTerm: 'snorlax', displayName: 'Snorlax' },
-  { searchTerm: 'snorlax-gmax', displayName: 'Gigantamax Snorlax' },
+  // { searchTerm: 'snorlax-gmax', displayName: 'Gigantamax Snorlax' },
   { searchTerm: 'raichu', displayName: 'Raichu' },
   { searchTerm: 'pichu', displayName: 'Pichu' },
-  { searchTerm: 'raichu-alola', displayName: 'Alolan Raichu' },
+  // { searchTerm: 'raichu-alola', displayName: 'Alolan Raichu' },
   { searchTerm: 'lapras', displayName: 'Lapras' },
   { searchTerm: 'jolteon', displayName: 'Jolteon' },
   { searchTerm: 'umbreon', displayName: 'Umbreon' },
@@ -70,7 +70,6 @@ async function playerData() {
     }
     const data = await response.json();
     const location = data.location;
-    console.log("Location data fetched:", location);
 
   document.getElementById("roomName").innerText = location;
 
@@ -80,6 +79,7 @@ async function playerData() {
 
   const roomImage = document.getElementById("roomImage");
   roomImage.src = `/static/images/rooms/${location.replace(" ","")}.png`;
+  roomImage.alt = location;
     return data;
 
 }
@@ -93,16 +93,15 @@ async function catchPokemon () {
     try {
         const response = await fetch(`catch/${trainerName}`);
         const data = await response.json();
-        console.log("!!!Catch response data:", data);
 
         if (data.result === "caught") {
-            message.innerText = "You caught " + data.pokemon;
+            message.innerText = "You caught " + data.pokemon + "\n The Pokemon are scared off. Please return later!";
         } else if (data.result === "escaped") {
             message.innerText = data.pokemon + " escaped. \n The commotion scared off the Pokemons. Please come back later.";
-        } else if (data.result === "already caught") {
+        } else if (data.result === "already caught \n Come back later and see if you can find a new Pokemon!") {
             message.innerText = "You already have " + data.pokemon;
         } else if (data.result === "empty") {
-            message.innerText = "Nothing here..";
+            message.innerText = "Nothing here. \n Try again later.";
         }
         foundPokemon.classList.remove("show", "spot1", "spot2", "spot3");
     } finally {
@@ -116,7 +115,7 @@ async function searchSpot(number){
   const pokeData = await response.json(); 
   if (pokeData.pokemon === null) {
     message.innerText = "There is nothing here."
-    tryAgainButton.setAttribute("primary-button", "show")
+    // tryAgainButton.setClass("primary-button", "show")
   } else {
         message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch"};
         const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });
