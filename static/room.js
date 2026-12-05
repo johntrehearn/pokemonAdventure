@@ -8,11 +8,11 @@ const pokemonList = [
   { searchTerm: 'pikachu', displayName: 'Pikachu' },
   { searchTerm: 'lugia', displayName: 'Lugia' },
   { searchTerm: 'zapdos', displayName: 'Zapdos' },
-  // { searchTerm: 'zapdos-galar', displayName: 'Galarian Zapdos' },
+  { searchTerm: 'zapdos-galar', displayName: 'Galarian Zapdos' },
   { searchTerm: 'articuno', displayName: 'Articuno' },
-  // { searchTerm: 'articuno-galar', displayName: 'Galarian Articuno' },
+  { searchTerm: 'articuno-galar', displayName: 'Galarian Articuno' },
   { searchTerm: 'moltres', displayName: 'Moltres' },
-  // { searchTerm: 'moltres-galar', displayName: 'Galarian Moltres' },
+  { searchTerm: 'moltres-galar', displayName: 'Galarian Moltres' },
   { searchTerm: 'squirtle', displayName: 'Squirtle' },
   { searchTerm: 'charmander', displayName: 'Charmander' },
   { searchTerm: 'bulbasaur', displayName: 'Bulbasaur' },
@@ -21,10 +21,10 @@ const pokemonList = [
   { searchTerm: 'suicune', displayName: 'Suicune' },
   { searchTerm: 'eevee', displayName: 'Eevee' },
   { searchTerm: 'snorlax', displayName: 'Snorlax' },
-  // { searchTerm: 'snorlax-gmax', displayName: 'Gigantamax Snorlax' },
+  { searchTerm: 'snorlax-gmax', displayName: 'Gigantamax Snorlax' },
   { searchTerm: 'raichu', displayName: 'Raichu' },
   { searchTerm: 'pichu', displayName: 'Pichu' },
-  // { searchTerm: 'raichu-alola', displayName: 'Alolan Raichu' },
+  { searchTerm: 'raichu-alola', displayName: 'Alolan Raichu' },
   { searchTerm: 'lapras', displayName: 'Lapras' },
   { searchTerm: 'jolteon', displayName: 'Jolteon' },
   { searchTerm: 'umbreon', displayName: 'Umbreon' },
@@ -32,13 +32,26 @@ const pokemonList = [
   { searchTerm: 'eternatus', displayName: 'Eternatus' },
 ];
 
-
+/*
 const fetchPokemon = async ({searchTerm}) => {
   const searchTermLower = searchTerm.toLowerCase();
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchTermLower}`);
   const pokemon = await response.json();
   return pokemon;
 };
+*/
+
+async function fetchPokemon(displayName) {
+  let searchTerm = "";
+  for (const entry of pokemonList) {
+    if (entry.displayName === displayName) {
+      searchTerm = entry.searchTerm;
+    }
+  }
+  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchTerm}`);
+  const pokemon = await response.json();
+  return pokemon;
+}
 
 // pokeData.pokemon.sprites.front_default
 
@@ -118,7 +131,8 @@ async function searchSpot(number){
     // tryAgainButton.setClass("primary-button", "show")
   } else {
         message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch"};
-        const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });
+        //const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });//
+        const pokeDataResponse = await fetchPokemon(pokeData.pokemon);
         foundPokemon.src = pokeDataResponse.sprites.front_default;
         foundPokemon.alt=pokeData.pokemon;
         foundPokemon.classList.remove("spot1", "spot2", "spot3");
