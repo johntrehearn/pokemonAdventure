@@ -35,9 +35,7 @@ const genSize = () => {
   gen_butt.forEach((button) =>
     button.addEventListener('click', () => {
       let gen = button.getAttribute('id');
-      console.log('Button GEN is ', gen);
       newGen = gen;
-      console.log('NEw GEN is ', newGen);
       generation(newGen);
     })
   );
@@ -99,14 +97,10 @@ const fetchPokemonForSpecies = async (speciesName) => {
 };
 
 const generation = async (generationId) => {
-  console.log('NewGEN is IN FUNCTION ', generationId);
   const url = `https://pokeapi.co/api/v2/generation/${generationId}/`;
-  console.log(url);
   await fetch(url)
     .then((response) => response.json())
     .then((data) => {
-      console.log('Data Dump');
-      console.log(data);
       let sizeGen = data.pokemon_species.length;
       gen_size.innerHTML = `The generation size is: ${sizeGen}`;
       const fetches2 = data.pokemon_species.map((result) => {
@@ -134,7 +128,6 @@ const generation = async (generationId) => {
 
 searchBar.addEventListener('keyup', (e) => {
   const searchString = e.target.value.toLowerCase();
-  console.log(searchString);
   pokeCards(searchString);
 });
 

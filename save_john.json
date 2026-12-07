@@ -1,1 +1,1 @@
-{"name": "john", "location": "Pallet Town", "pokemon_list": ["Alolan Raichu", "Moltres", "Galarian Moltres", "Caterpie", "Magikarp"], "bushes": ["Rattata", null, null], "found": null}
+{"name": "john", "location": "Pallet Town", "pokemon_list": ["Alolan Raichu", "Moltres", "Galarian Moltres", "Caterpie", "Magikarp", "Galarian Zigzagoon"], "bushes": [null, null, "Lapras"], "found": null}

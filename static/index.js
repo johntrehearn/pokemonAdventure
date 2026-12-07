@@ -80,7 +80,6 @@ const saveScores = async () => {
 };
 
 const button = document.getElementById("start-button");
-// button.addEventListener("click", mapPage);
 
 function mapPage() {
   const nameInput = document.getElementById("startForm");
@@ -90,9 +89,7 @@ function mapPage() {
 
     const trainerName = document.getElementById("trainerName").value;
     localStorage.setItem("trainerName", trainerName);
-    await saveScores();
-    console.log("Trainer name saved:", localStorage.getItem("trainerName"));
-    
+    await saveScores();    
     const response = await fetch(
       `/start/${encodeURIComponent(trainerName)}`
     );
