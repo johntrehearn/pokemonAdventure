@@ -41,7 +41,6 @@ const fetchPokemon = async ({searchTerm}) => {
 
 */
 
-
 async function fetchPokemon(displayName) {
   let searchTerm = "";
   for (const entry of pokemonList) {
@@ -53,3 +52,29 @@ async function fetchPokemon(displayName) {
   const pokemon = await response.json();
   return pokemon;
 }
+
+async function showTeam () {
+   const response = await fetch(`/start/${encodeURIComponent(trainerName)}`);
+   const data = await response.json();
+
+   const team = document.getElementById("team");
+   for (const pokemon of data.pokemon_list) {
+    const box = document.createElement("div");
+    const picture = document.createElement("img");
+    picture.classList.add("round");
+    picture.alt = pokemon;
+    try {
+      const pokemonData = await fetchPokemon(pokemon);
+      picture.src = pokemonData.sprites.other["official-artwork"].front_default;
+    } catch (error) {
+      picture.src = "./images/unknown.svg";
+    }
+    const  name = document.createElement("p");
+    name.innerText = pokemon;
+
+    box.appendChild(picture);
+    box.appendChild(name);
+    team.appendChild(box);
+   }
+}
+showTeam();

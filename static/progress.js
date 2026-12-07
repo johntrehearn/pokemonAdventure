@@ -53,20 +53,50 @@ async function fetchPokemon(displayName) {
   return pokemon;
 }
 
+async function showCards (caughtList) {
+  const grid = document.getElementById("pokemonGrid");
+  for (let i = 0; i<6; i++) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    const number = document.createElement("h2");
+    number.innerText = "#" + (i+1);
 
+    const picture = document.createElement("img");
+    const name = document.createElement("h3");
 
+    if (i<caughtList.length) {
+      name.innerText = caughtList[i];
+      picture.alt = caughtList[i];
+      try {
+        const pokemonData = await fetchPokemon(caughtList[i]);
+        // get a better picture compared tothe 1st front-default
+        picture.src = pokemonData.sprites.other["official-artwork"].front_default;
+      } catch (error) {
+        picture.src = "./images/unknown.svg";
+      }
+    } else {
+      picture.src = "./images/unknown.svg";
+      picture.alt = "Not caught yet";
+      name.innerText = "???";
+    }
+    card.appendChild(number);
+    card.appendChild(picture);
+    card.appendChild(name);
+    grid.appendChild(card);
+  }
+}
 const startGame = async (name) => {
   const response = await fetch(`/start/${encodeURIComponent(name)}`);
   const data = await response.json();
-
   const count = data.pokemon_list.length;
   const caughtCount = document.getElementById("caughtCount");
   caughtCount.innerText = count;
   document.getElementById("progressHint").innerText = `Catch ${6 - count} more Pokemon to win!`;
+  document.getElementById("progressFill").style.width = (count / 6 * 100) + "%";
+  showCards(data.pokemon_list);
   if (count == 6) {
     window.location.href = "win.html";
   }
-
 };
 
 startGame(trainerName);
