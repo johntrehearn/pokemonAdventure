@@ -24,11 +24,7 @@ Travel around Pokeworld and collect Pokemon. Six are needed to win. Currently th
 
 ### Executing program
 
-* Hosted on Render
-
-```
-code blocks for commands
-```
+* Hosted on Render. Just open the website.
 
 ## Help
 
@@ -39,10 +35,10 @@ Any feedback can be sent directly to the Authors
 
 Contributors names and contact info
 
-Viktoria 
-Mia
-Elise
-John ([john.trehearn@metropolia.fi](mailto:john.trehearn@metropolia.fi))
+* Viktoria 
+* Mia
+* Elise
+* John ([john.trehearn@metropolia.fi](mailto:john.trehearn@metropolia.fi))
 
 ## Version History
 
