@@ -46,17 +46,6 @@ const pokemonList = [
   { searchTerm: 'lechonk', displayName: 'Lechonk' },
 ];
 
-
-/*
-const fetchPokemon = async ({searchTerm}) => {
-  const searchTermLower = searchTerm.toLowerCase();
-  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchTermLower}`);
-  const pokemon = await response.json();
-  return pokemon;
-};
-
-*/
-
 async function fetchPokemon(displayName) {
   let searchTerm = "";
   for (const entry of pokemonList) {

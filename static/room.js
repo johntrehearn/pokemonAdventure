@@ -1,9 +1,5 @@
 "use strict";
 
-// POKEfETCH STARTS HERE
-
-const content = document.querySelector('.pokemon-grid');
-const status = document.getElementById('status');
 const pokemonList = [
   { searchTerm: 'pikachu', displayName: 'Pikachu' },
   { searchTerm: 'lugia', displayName: 'Lugia' },
@@ -48,15 +44,6 @@ const pokemonList = [
   { searchTerm: 'lechonk', displayName: 'Lechonk' },
 ];
 
-/*
-const fetchPokemon = async ({searchTerm}) => {
-  const searchTermLower = searchTerm.toLowerCase();
-  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchTermLower}`);
-  const pokemon = await response.json();
-  return pokemon;
-};
-*/
-
 async function fetchPokemon(displayName) {
   let searchTerm = "";
   for (const entry of pokemonList) {
@@ -69,23 +56,16 @@ async function fetchPokemon(displayName) {
   return pokemon;
 }
 
-// pokeData.pokemon.sprites.front_default
-
-
-//POKE FETCH ENDS HERE
-
 const trainerName = localStorage.getItem("trainerName");
 
 const buttonMap = document.getElementById("moveButton");
 buttonMap.addEventListener("click", mapPage);
-
 
 const message = document.querySelector("#message");
 const foundPokemon = document.querySelector(".foundPokemon")
 let catchRequestInProgress = false;
 
 foundPokemon.addEventListener("click", catchPokemon);
-
 
 function mapPage() {
   window.location.href = "Map.html";
@@ -100,10 +80,6 @@ async function playerData() {
     const location = data.location;
 
   document.getElementById("roomName").innerText = location;
-
-  console.log("Location data fetched:", location);
-
-  
 
   const roomImage = document.getElementById("roomImage");
   roomImage.src = `/static/images/rooms/${location.replace(" ","")}.png`;
@@ -146,10 +122,8 @@ async function searchSpot(number){
   const pokeData = await response.json();
   if (pokeData.pokemon === null) {
     message.innerText = "There is nothing here."
-    // tryAgainButton.setClass("primary-button", "show")
   } else {
         message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch";
-        //const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });//
         const pokeDataResponse = await fetchPokemon(pokeData.pokemon);
         foundPokemon.src = pokeDataResponse.sprites.front_default;
         foundPokemon.alt=pokeData.pokemon;
@@ -161,11 +135,9 @@ async function searchSpot(number){
       }}
 
       function searchHidingSpot() {
-        console.log("FUNCTION CALLED");
           const hidingSpots = document.querySelectorAll(".hiding-spot");
           for (let i=0; i<hidingSpots.length; i++) {
           hidingSpots[i].addEventListener("click",function(){
-            console.log("Hiding spot clicked:", i);
             searchSpot(i);
           })
         }
