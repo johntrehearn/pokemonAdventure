@@ -81,7 +81,6 @@ buttonMap.addEventListener("click", mapPage);
 
 
 const message = document.querySelector("#message");
-const tryAgainButton = document.getElementById("tryAgain")
 const foundPokemon = document.querySelector(".foundPokemon")
 let catchRequestInProgress = false;
 
