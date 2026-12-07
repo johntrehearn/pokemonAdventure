@@ -28,7 +28,7 @@ class Game:
             with open(SCORES_FILE, "r") as file:
                 self.pokemon_scores = json.load(file)
 
-    #this saves the pokemon list sent by the fetch page and starts using it straight away
+    #this saves the pokemon list sent by the start page and starts using it straight away
     def save_scores(self, scores):
         self.pokemon_scores = scores
         with open(SCORES_FILE, "w") as file:
