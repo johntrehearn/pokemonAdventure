@@ -30,6 +30,22 @@ const pokemonList = [
   { searchTerm: 'umbreon', displayName: 'Umbreon' },
   { searchTerm: 'flareon', displayName: 'Flareon' },
   { searchTerm: 'eternatus', displayName: 'Eternatus' },
+  // Easy catch additions
+  { searchTerm: 'caterpie', displayName: 'Caterpie' },
+  { searchTerm: 'weedle', displayName: 'Weedle' },
+  { searchTerm: 'pidgey', displayName: 'Pidgey' },
+  { searchTerm: 'rattata', displayName: 'Rattata' },
+  { searchTerm: 'rattata-alola', displayName: 'Alolan Rattata' },
+  { searchTerm: 'magikarp', displayName: 'Magikarp' },
+  { searchTerm: 'sentret', displayName: 'Sentret' },
+  { searchTerm: 'hoothoot', displayName: 'Hoothoot' },
+  { searchTerm: 'zigzagoon', displayName: 'Zigzagoon' },
+  { searchTerm: 'zigzagoon-galar', displayName: 'Galarian Zigzagoon' },
+  { searchTerm: 'wurmple', displayName: 'Wurmple' },
+  { searchTerm: 'bidoof', displayName: 'Bidoof' },
+  { searchTerm: 'starly', displayName: 'Starly' },
+  { searchTerm: 'wooloo', displayName: 'Wooloo' },
+  { searchTerm: 'lechonk', displayName: 'Lechonk' },
 ];
 
 /*
@@ -108,6 +124,9 @@ async function catchPokemon () {
         const data = await response.json();
 
         if (data.result === "caught") {
+            if (data.won) {
+                window.location.href = "win.html";
+            }
             message.innerText = "You caught " + data.pokemon + "\n The Pokemon are scared off. Please return later!";
         } else if (data.result === "escaped") {
             message.innerText = data.pokemon + " escaped. \n The commotion scared off the Pokemons. Please come back later.";
