@@ -130,8 +130,8 @@ async function catchPokemon () {
             message.innerText = "You caught " + data.pokemon + "\n The Pokemon are scared off. Please return later!";
         } else if (data.result === "escaped") {
             message.innerText = data.pokemon + " escaped. \n The commotion scared off the Pokemons. Please come back later.";
-        } else if (data.result === "already caught \n Come back later and see if you can find a new Pokemon!") {
-            message.innerText = "You already have " + data.pokemon;
+        } else if (data.result === "already caught") {
+            message.innerText = "You already have " + data.pokemon + "\n The Pokemon are scared off. Please return later!";
         } else if (data.result === "empty") {
             message.innerText = "Nothing here. \n Try again later.";
         }
@@ -144,12 +144,12 @@ async function catchPokemon () {
 
 async function searchSpot(number){
   const response = await fetch(`/search/${trainerName}/${number}`)
-  const pokeData = await response.json(); 
+  const pokeData = await response.json();
   if (pokeData.pokemon === null) {
     message.innerText = "There is nothing here."
     // tryAgainButton.setClass("primary-button", "show")
   } else {
-        message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch"};
+        message.innerText= "A wild " +pokeData.pokemon+ " has appeared. Click to catch";
         //const pokeDataResponse = await fetchPokemon({ searchTerm: pokeData.pokemon });//
         const pokeDataResponse = await fetchPokemon(pokeData.pokemon);
         foundPokemon.src = pokeDataResponse.sprites.front_default;
@@ -159,7 +159,7 @@ async function searchSpot(number){
         document.querySelectorAll(".hiding-spot").forEach((spot) => {
           spot.style.display = "none";
         });
-      }
+      }}
 
       function searchHidingSpot() {
         console.log("FUNCTION CALLED");
