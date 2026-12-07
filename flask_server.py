@@ -65,7 +65,7 @@ def catch(player):
         return error("Search a bush first", 400)
     return data
 
-#this receives the pokemon list from the fetch with the catch scores and saves it as a json
+#this receives the pokemon list from the start page with the catch scores and saves it as a json
 @app.route("/save-scores", methods=["POST"])
 def save_scores():
     scores = request.get_json()
