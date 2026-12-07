@@ -35,14 +35,14 @@ Any feedback can be sent directly to the Authors
 
 Contributors names and contact info
 
-* Viktoria 
+* Viktoria ([viktoria.kapolnai@metropolia.fi](mailto:viktoria.kapolnai@metropolia.fi))
 * Mia
 * Elise
 * John ([john.trehearn@metropolia.fi](mailto:john.trehearn@metropolia.fi))
 
 ## Version History
 
-* 0.1
+* 1.0
     * Initial Release
 
 ## License
