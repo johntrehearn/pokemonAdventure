@@ -224,7 +224,7 @@ h1 {
 .hiding-spot:hover {
     scale: 1.2;
 }
-/* foundPokemon & TryAgain button: hidden at first,
+/* foundPokemon button: hidden at first,
  JS add class "show" to show */
 .foundPokemon {
     display: none;
@@ -232,12 +232,5 @@ h1 {
     width: 15%;
 }
 .foundPokemon.show {
-    display: block;
-}
-#tryAgain {
-    display: none;
-    margin: 10px auto;
-}
-#tryAgain.show {
     display: block;
 }
