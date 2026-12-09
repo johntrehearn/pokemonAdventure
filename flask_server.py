@@ -65,6 +65,12 @@ def catch(player):
         return error("Search a bush first", 400)
     return data
 
+#this starts the player's game over, it is used by the play again button on the win page
+@app.route("/reset/<player>")
+def reset(player):
+    data = game.new_game(player)
+    return data
+
 #this receives the pokemon list from the start page with the catch scores and saves it as a json
 @app.route("/save-scores", methods=["POST"])
 def save_scores():
