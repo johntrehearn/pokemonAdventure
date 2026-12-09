@@ -190,11 +190,13 @@ h1 {
 }
 .hero-image {
     display: block;
-    width: fit-content;
+    width: 700px;
+    max-width: 100%;
+    height: auto;
     border-radius: 20px;
     border: 0.5rem solid #3f72af;
     box-shadow: 0 8px 0 #b8cce4;
-    margin: 2rem;
+    margin: 2rem 0;
 }
 /* Hiding spots & foundPokemon in SAME position */
 .hiding-spot {
