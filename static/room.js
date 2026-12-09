@@ -74,16 +74,27 @@ function mapPage() {
 async function playerData() {
     const response = await fetch(`start/${trainerName}`);
     if (!response.ok) {
-        throw new Error("Failed to fetch player data.");
+      throw new Error("Failed to fetch player data.");
     }
     const data = await response.json();
     const location = data.location;
 
-  document.getElementById("roomName").innerText = location;
+    document.getElementById("roomName").innerText = location;
 
-  const roomImage = document.getElementById("roomImage");
-  roomImage.src = `/static/images/rooms/${location.replace(" ","")}.png`;
-  roomImage.alt = location;
+    const roomImage = document.getElementById("roomImage");
+    roomImage.src = `/static/images/rooms/${location.replace(" ","")}.png`;
+    roomImage.alt = location;
+
+    //Choose hiding spot image for each room-scene
+    const spotImages = {
+      "Altering Cave": "cracked.png",
+      "Pallet Town": "berrytree.png",
+      "Viridian Forest": "grass.png"
+    };
+    document.querySelectorAll(".hiding-spot").forEach(function (spot) {
+      spot.src = `/static/images/spots/${spotImages[location]}`;
+    })
+
     return data;
 
 }
@@ -137,7 +148,7 @@ async function searchSpot(number){
       function searchHidingSpot() {
           const hidingSpots = document.querySelectorAll(".hiding-spot");
           for (let i=0; i<hidingSpots.length; i++) {
-          hidingSpots[i].addEventListener("click",function(){
+            hidingSpots[i].addEventListener("click",function(){
             searchSpot(i);
           })
         }

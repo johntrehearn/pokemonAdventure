@@ -1,1 +1,1 @@
-{"name": "nga", "location": "Pallet Town", "pokemon_list": [], "bushes": [null, null, null], "found": "Snorlax"}
+{"name": "nga", "location": "Viridian Forest", "pokemon_list": ["Eternatus", "Wooloo", "Caterpie"], "bushes": ["Snorlax", "Rattata", null], "found": null}
