@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pokemon dictionary: search all Pokemon by name or generation.">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,11 +15,9 @@
   </head>
 
   <body>
-    <div class="container">
+    <main class="container">
       <h1>Pokemon Dictionary</h1>
-      <a href="Map.html" target="_parent">
-        <button class="btn">Back to map</button>
-      </a>
+      <a href="Map.html" target="_parent" class="btn">Back to map</a>
       <div class="generation_box">
         <button class="btn" id="1">GEN 1</button>
         <button class="btn" id="2">GEN 2</button>
@@ -36,7 +35,7 @@
         <h3 id="gen_No"></h3>
         <div class="pokeDisplay"></div>
       </div>
-    </div>
+    </main>
     <script src="dictionaryJS.js"></script>
   </body>
 </html>

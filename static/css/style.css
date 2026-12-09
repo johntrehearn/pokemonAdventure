@@ -29,6 +29,7 @@ h1 {
     line-height: 2;
 }
 .primary-button {
+    display: inline-block;
     padding: 0.5rem 1rem;
     color: #ffffff;
     background-color: #3f72af;

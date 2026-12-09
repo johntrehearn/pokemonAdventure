@@ -53,6 +53,9 @@ input {
     font-family: inherit;
     font-size: 1rem;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
 }
 
 .btn:hover {
