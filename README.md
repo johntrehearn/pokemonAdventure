@@ -52,7 +52,7 @@ Any feedback can be sent directly to the Authors
 ## Team members
 * Viktoria ([viktoria.kapolnai@metropolia.fi](mailto:viktoria.kapolnai@metropolia.fi))
 * Mia ([minnann@metropolia.fi](mailto:minnann@metropolia.fi))
-* Elise
+* Elise ([JohnThomas.Collins@metropolia.fi](mailto:JohnThomas.Collins@metropolia.fi))
 * John ([john.trehearn@metropolia.fi](mailto:john.trehearn@metropolia.fi))
 
 ## Division of work
