@@ -63,6 +63,22 @@ class Game:
             self.save(name)
         return self.players[name]
 
+
+    #this starts a new game for a player who already has a save, for example after winning.
+    #a new player is made in the first location and saved over the old save file
+    def new_game(self, name):
+        bushes = self.make_bushes()
+        self.players[name] = {
+            "name": name,
+            "location": rooms[0],
+            "pokemon_list": [],
+            "bushes": bushes,
+            "found": None
+        }
+        self.save(name)
+        return self.players[name]
+    
+
     #this makes the 3 bushes of a location. Every bush starts empty (None),
     #then 1 or 2 pokemon are put in random empty bushes so the player never knows which ones hide something. 
     def make_bushes(self):

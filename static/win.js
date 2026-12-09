@@ -86,3 +86,10 @@ async function showTeam () {
    }
 }
 showTeam();
+
+//play again starts the player's game over on the server first, then goes back to the start page
+const playAgain = document.getElementById("playAgain");
+playAgain.addEventListener("click", async function () {
+  await fetch(`/reset/${encodeURIComponent(trainerName)}`);
+  location.href = "index.html";
+});
