@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -101,6 +100,7 @@ h1 {
     box-shadow: 0 8px 0 #c5dfb7;
     margin: 1.5rem auto 0;
 }
+/* Map & Progress Page - grid of cards */
 .pokemon-grid {
     display: grid;
     grid-template-columns: repeat(3, 2fr);
@@ -108,7 +108,7 @@ h1 {
     margin: 2rem auto;
     padding: 1rem;
 }
-
+/* Phone screens - all pages */
 @media (max-width: 700px) {
     h1{
         font-size: 32px;
@@ -124,6 +124,7 @@ h1 {
 .map-title {
   font-size: 36px;
 }
+/* also Progress page - cards */
 .card {
     background-color: #fffaf0;
     border: 8px solid #3f72af;

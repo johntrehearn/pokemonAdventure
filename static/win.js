@@ -58,6 +58,9 @@ async function fetchPokemon(displayName) {
   return pokemon;
 }
 
+// This function shows the whole team on the win page
+// Each caught pokeon gets a round picture & name
+
 async function showTeam () {
    const response = await fetch(`/start/${encodeURIComponent(trainerName)}`);
    const data = await response.json();
