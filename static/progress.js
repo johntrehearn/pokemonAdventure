@@ -58,6 +58,8 @@ async function fetchPokemon(displayName) {
   return pokemon;
 }
 
+// This function shows 6 cards on the page
+// A caught pokemon gets its name & picture. Not caught get "??"
 async function showCards (caughtList) {
   const grid = document.getElementById("pokemonGrid");
   for (let i = 0; i<6; i++) {
@@ -90,6 +92,7 @@ async function showCards (caughtList) {
     grid.appendChild(card);
   }
 }
+
 const startGame = async (name) => {
   const response = await fetch(`/start/${encodeURIComponent(name)}`);
   const data = await response.json();
@@ -97,6 +100,7 @@ const startGame = async (name) => {
   const caughtCount = document.getElementById("caughtCount");
   caughtCount.innerText = count;
   document.getElementById("progressHint").innerText = `Catch ${6 - count} more Pokemon to win!`;
+  // Fill progress bar: caught Pokemon divide by 6, as percentage
   document.getElementById("progressFill").style.width = (count / 6 * 100) + "%";
   showCards(data.pokemon_list);
   if (count == 6) {
