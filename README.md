@@ -58,7 +58,7 @@ Any feedback can be sent directly to the Authors
 ## Division of work
 * Viktoria: Flask server and game backend, part of JS.
 * Mia: HTML and CSS, part of JavaScript.
-* Elise: visual design, titles and spacing, pictures of the places.
+* Elise: Visual design, assets, CSS, and Python.
 * John: JavaScript and API.
 
 ## Version History
