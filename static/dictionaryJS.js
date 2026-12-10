@@ -7,6 +7,8 @@ let pokeData = [];
 let newGen = '';
 const generations = [];
 
+
+// Fetch all the Pokemon from the API.
 const fetchData = async () => {
   await fetch('https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0')
     .then((res) => res.json())
@@ -31,6 +33,8 @@ const fetchData = async () => {
       });
     });
 };
+
+// Add event listeners to the gen buttons on the dictionary.html page.
 const genSize = () => {
   gen_butt.forEach((button) =>
     button.addEventListener('click', () => {
@@ -42,6 +46,8 @@ const genSize = () => {
 };
 genSize();
 
+
+// Populates and displays the cards with the Pokemon in them.
 const pokeCards = (searchString) => {
   const cards = pokeData
     .filter((pokemon) => {
@@ -70,6 +76,7 @@ const pokeCards = (searchString) => {
 
 fetchData();
 
+// Fetch from API by species.
 const fetchPokemonForSpecies = async (speciesName) => {
   const pokemonResponse = await fetch(
     `https://pokeapi.co/api/v2/pokemon/${speciesName}`
@@ -95,6 +102,10 @@ const fetchPokemonForSpecies = async (speciesName) => {
   const varietyResponse = await fetch(defaultVariety.pokemon.url);
   return varietyResponse.ok ? varietyResponse.json() : null;
 };
+
+
+//Fetch from the API by generation.
+
 
 const generation = async (generationId) => {
   const url = `https://pokeapi.co/api/v2/generation/${generationId}/`;
@@ -126,6 +137,7 @@ const generation = async (generationId) => {
     });
 };
 
+// Adds event listener to the search box when key is released.
 searchBar.addEventListener('keyup', (e) => {
   const searchString = e.target.value.toLowerCase();
   pokeCards(searchString);
