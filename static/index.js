@@ -44,7 +44,7 @@ const pokemonList = [
   { searchTerm: 'lechonk', displayName: 'Lechonk' },
 ];
 
-
+// Hits the API and returns the data. Extracts the capture rate which is returned as an object.
 const fetchPokemon = async ({ searchTerm, displayName }) => {
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${searchTerm}`);
   const pokemon = await response.json();
