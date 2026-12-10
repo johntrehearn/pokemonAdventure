@@ -34,7 +34,7 @@ Travel around Pokeworld and collect Pokemon. Six are needed to win. Currently th
 * Internet connection (for Poke API and Google fonts to work correctly)
 
 ### Installing
-* Does not require installation the latest version is available online.
+* Does not require installation, the latest version is available online.
 
 ### Executing program
 * Hosted on Render. Just open the website.
@@ -71,3 +71,7 @@ This is a nonprofit educational project.
 ## Acknowledgments
 * [Poke API](https://pokeapi.co/) for the Pokemon data and pictures
 * [Google Fonts](https://fonts.google.com/) for the fonts
+* Place pictures (Pallet Town, Altering Cave, Viridian Forest): AI-upscaled from
+  [Pallet Town](https://bulbapedia.bulbagarden.net/wiki/Pallet_Town),
+  [Altering Cave](https://bulbapedia.bulbagarden.net/wiki/Altering_Cave) and
+  [Viridian Forest](https://bulbapedia.bulbagarden.net/wiki/Viridian_Forest) on Bulbapedia
