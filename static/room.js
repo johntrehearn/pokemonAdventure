@@ -44,6 +44,8 @@ const pokemonList = [
   { searchTerm: 'lechonk', displayName: 'Lechonk' },
 ];
 
+
+// Search API using the displayName
 async function fetchPokemon(displayName) {
   let searchTerm = "";
   for (const entry of pokemonList) {
